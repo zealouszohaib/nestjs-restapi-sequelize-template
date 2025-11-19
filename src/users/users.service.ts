@@ -73,7 +73,10 @@ export class UsersService {
     async login(userLoginRequestDto: UserLoginRequestDto) {
         const email = userLoginRequestDto.email;
         const password = userLoginRequestDto.password;
-
+        console.log(
+            'email', email,
+            'password', password,
+        );
         const user = await this.getUserByEmail(email);
         if (!user) {
             throw new HttpException('Invalid email or password.', HttpStatus.BAD_REQUEST);
